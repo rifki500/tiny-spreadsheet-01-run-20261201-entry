@@ -30,7 +30,7 @@ f.d=[...o]}
 const ci=new Set();
 for(let j=0;j<fs.length;j++){const f=fs[j],st=[...f.d];
 while(st.length){const w=st.pop();if(w===f){ci.add(f);break}if(w.m!=j){w.m=j;st.push(...w.d)}}}
-const fi=x=>Number.isFinite(x)?x:_5;
+const fi=x=>Number.isFinite(x)?x:_5;//fin
 const gv=(c,r)=>{const x=L.get(r*32+c);if(!x)return null;if(!x.a)return x.v;if(ci.has(x))return _6;
 if(x.v===undefined){const v=ev(x.a);x.v=v??0}return x.v};
 const NR=/^ *([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?) *(%?) *$/;
