@@ -5,7 +5,7 @@ X=v=>v!==null&&typeof v=='object'&&typeof v.e=='string',F=Math.floor,E0=Date.UTC
 const T=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d?\d?(?::\$?[A-Z]\$?[1-9]\d?\d?)?)(?![A-Za-z0-9_.(])|([A-Za-z_][\w.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
 function pa(s){const t=[];T.lastIndex=0;let m,i=0;while(T.lastIndex<s.length&&(m=T.exec(s)))t.push(m);
 const o=v=>t[i]&&t[i][5]===v;
-const B=(n,ps)=>()=>{let a=n();while(t[i]&&ps.includes(t[i][5]))a=['b',t[i++][5],a,n()];return a};
+const B=(n,ps)=>()=>{let a=n();while(t[i]&&t[i][5]&&ps.includes(t[i][5]))a=['b',t[i++][5],a,n()];return a};
 const R=()=>{const x=t[i++];
 if(x[1])return['l',+x[1]];
 if(x[2])return['l',x[2].slice(1,-1).replaceAll('""','"')];
@@ -13,7 +13,7 @@ if(x[3]){const[p,q]=x[3].replaceAll('$','').split(':').map(s=>({c:s.charCodeAt(0
 if(x[4]){const w=x[4].toUpperCase();
 if(o('(')){i++;const a=[];while(!o(')')){a.push(M());if(!o(','))break;i++}i++;return['f',w,a]}
 return{TRUE:['l',true],FALSE:['l',false]}[w]||['n',w]}
-const e=M();i++;return e};
+const e=M();return i++,e};
 const U=()=>(o('-')||o('+')?['u',t[i++][5],U()]:R());
 const G=()=>{let a=U();while(o('%')){i++;a=['p',a]}return a};
 const W=B(G,'^'),Y=B(W,'*/'),S=B(Y,'+-'),K=B(S,'&'),M=B(K,'=<><> <= >=');
